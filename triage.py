@@ -9,7 +9,7 @@ from pathlib import Path
 import groq
 import pandas as pd
 
-MODEL = "llama-3.1-8b-instant"          # cheap + fast; change here only
+MODEL = "openai/gpt-oss-20b"          # cheap + fast; change here only
 BATCH_SIZE, MAX_SUBJECT, MAX_DESC, CONF_MIN = 5, 100, 500, 0.75
 REQUIRED = ["ticket_id", "customer_tier", "channel", "subject", "description", "created_at"]
 CATEGORIES = {"Billing", "Technical", "Account", "Feature Request", "Other"}
