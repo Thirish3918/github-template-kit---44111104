@@ -10,7 +10,7 @@ import groq
 import pandas as pd
 
 MODEL = "openai/gpt-oss-20b"          # cheap + fast; change here only
-BATCH_SIZE, MAX_SUBJECT, MAX_DESC, CONF_MIN = 5, 100, 500, 0.75
+BATCH_SIZE, MAX_SUBJECT, MAX_DESC, CONF_MIN = 2, 100, 500, 0.75
 REQUIRED = ["ticket_id", "customer_tier", "channel", "subject", "description", "created_at"]
 CATEGORIES = {"Billing", "Technical", "Account", "Feature Request", "Other"}
 PRIORITIES = {"P1", "P2", "P3", "P4"}
@@ -27,8 +27,6 @@ FALLBACK = dict(category="Other", priority="P3", sentiment="Neutral", confidence
                 next_steps="", draft_reply=None)
 
 
-# GPT-OSS 20B supports Groq Strict Structured Outputs.
-# Every field is required; draft_reply is explicitly nullable.
 TRIAGE_RESPONSE_FORMAT = {
     "type": "json_schema",
     "json_schema": {
@@ -112,7 +110,7 @@ def _call_batch(client, rows):
     for attempt in range(3):
         try:
             resp = client.chat.completions.create(
-                model=MODEL, temperature=0, max_tokens=200 * len(rows) + 50,
+                model=MODEL, temperature=0, reasoning_effort="low", max_tokens=4096,
                 response_format=TRIAGE_RESPONSE_FORMAT,
                 messages=[{"role": "system", "content": SYSTEM_PROMPT},
                           {"role": "user", "content": payload}])
@@ -196,7 +194,7 @@ def run_triage(df, client, cache, progress=None):
                 if i in out:
                     cache[r.ckey] = _normalize(out[i])
                 else:
-                    errors.append(f"No AI result for ticket {r.ticket_id}.")
+                    errors.append(f"Groq response omitted batch item {i} (ticket {r.ticket_id}).")
         except AuthError:
             raise
         except RuntimeError as e:
