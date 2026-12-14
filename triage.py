@@ -27,6 +27,43 @@ FALLBACK = dict(category="Other", priority="P3", sentiment="Neutral", confidence
                 next_steps="", draft_reply=None)
 
 
+# GPT-OSS 20B supports Groq Strict Structured Outputs.
+# Every field is required; draft_reply is explicitly nullable.
+TRIAGE_RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "support_ticket_triage",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {"type": "integer"},
+                            "category": {"type": "string", "enum": ["Billing", "Technical", "Account", "Feature Request", "Other"]},
+                            "priority": {"type": "string", "enum": ["P1", "P2", "P3", "P4"]},
+                            "sentiment": {"type": "string", "enum": ["Positive", "Neutral", "Negative", "Frustrated"]},
+                            "confidence": {"type": "number"},
+                            "needs_human_review": {"type": "boolean"},
+                            "reasoning": {"type": "string"},
+                            "next_steps": {"type": "array", "items": {"type": "string"}},
+                            "draft_reply": {"type": ["string", "null"]}
+                        },
+                        "required": ["id", "category", "priority", "sentiment", "confidence", "needs_human_review", "reasoning", "next_steps", "draft_reply"],
+                        "additionalProperties": False
+                    }
+                }
+            },
+            "required": ["results"],
+            "additionalProperties": False
+        }
+    }
+}
+
+
 class AuthError(RuntimeError):
     pass
 
@@ -76,11 +113,19 @@ def _call_batch(client, rows):
         try:
             resp = client.chat.completions.create(
                 model=MODEL, temperature=0, max_tokens=200 * len(rows) + 50,
-                response_format={"type": "json_object"},
+                response_format=TRIAGE_RESPONSE_FORMAT,
                 messages=[{"role": "system", "content": SYSTEM_PROMPT},
                           {"role": "user", "content": payload}])
-            data = json.loads(resp.choices[0].message.content)
-            out = {int(x["id"]): x for x in data["results"] if isinstance(x, dict) and "id" in x}
+            content = resp.choices[0].message.content
+            if not content:
+                raise ValueError("Groq returned an empty response.")
+            data = json.loads(content)
+            if not isinstance(data, dict) or not isinstance(data.get("results"), list):
+                raise ValueError("Groq response must contain a results array.")
+            out = {}
+            for item in data["results"]:
+                if isinstance(item, dict) and "id" in item:
+                    out[int(item["id"])] = item
             return out, resp.usage.total_tokens
         except groq.AuthenticationError:
             raise AuthError("Invalid GROQ_API_KEY. Check your secrets / .env file.")
