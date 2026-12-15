@@ -40,4 +40,5 @@ See the "Prompt change" section in `test-log.md`.
 - No real personal data; API key never in code.
 
 ## Live app
-<add your Streamlit Cloud link here>
+
+https://thirish3918-github-template-kit---44111104-app-fkvy99.streamlit.app/
