@@ -1,41 +1,106 @@
-My AI Portfolio – Thirish Kesavan K 
-Welcome to my personal GitHub AI Portfolio! This repository showcases my learning, practical experiments, coding activities, productivity tasks and individual AI mini-project completed as part of the T.I.M.E. Generative AI Module.
+# My AI Portfolio – Thirish Kesavan K
 
-👨‍🎓 Student Information
-Name: Thirish Kesavan K 
-Course: BJDS
-Programme: T.I.M.E. Generative AI Module
-Project ID: AI-12
-Project Name: Support Ticket Triage 
-About Me
-I am Thirish kesavan K , a Computer Science and Engineering student interested in Python programming, Artificial Intelligence, Data Science and Generative AI.
+Welcome to my personal GitHub AI Portfolio!
 
-Through the Generative AI Module, I learned how to use AI tools for prompt engineering, coding, debugging, productivity and application development.
+This repository contains my learning activities, practical experiments, coding tasks, productivity work and AI mini-projects completed as part of the T.I.M.E. Generative AI Module.
 
-I enjoy exploring new technologies and developing practical projects that solve real-world problems.
+## 👨‍🎓 Student Information
 
-Skills I Learned
-Python Programming
-Generative AI and Large Language Models (LLMs)
-Prompt Engineering
-AI-Assisted Coding and Debugging
-Streamlit Application Development
-Data Analysis using Pandas
-Groq API Integration
-CSV Data Processing
-Git and GitHub
-AI-Based Application Development
-Testing and Responsible AI Usage
-My Work
-Day	Folder	What is Inside
-Day 1	day1/	Hallucination log and AI tool comparison
-Day 2	1-prompt-templates/	Five best prompts, before-and-after comparisons and score sheet
-Day 3–4	2-ai-coding/	AI-generated code, bug identification, fixes and explanations
-Day 4	3-productivity/	AI-generated summary, professional email and slide outline
-Day 5	4-ai-mini-project/	Resume Shortlisting Assistant project
-Day 5	5-reflection.md	What AI did well, where it failed and what I learned
-🤖 Mini Project: AI-12 – Resume Shortlisting Assistant
+- **Name:** Thirish Kesavan K
+- **Course:** BJDS
+- **Programme:** T.I.M.E. Generative AI Module
+- **Project ID:** AI-12
+- **Project Name:** Support Ticket Triage
 
+## About Me
+
+I am Thirish Kesavan K, a Computer Science and Engineering student interested in Python programming, Artificial Intelligence, Data Science and Generative AI.
+
+Through this module, I learned how to use AI tools for writing prompts, coding, debugging, data analysis and building simple AI applications.
+
+I enjoy learning new technologies and building projects that solve real-world problems.
+
+## Skills I Learned
+
+- Python Programming
+- Generative AI and Large Language Models (LLMs)
+- Prompt Engineering
+- AI-Assisted Coding and Debugging
+- Streamlit Application Development
+- Data Analysis using Pandas
+- Groq API Integration
+- JSON Processing and Validation
+- CSV Data Processing
+- Git and GitHub
+- AI-Based Application Development
+- Testing and Responsible AI Usage
+
+## My Work
+
+| Day | Folder | What is Inside |
+|---|---|---|
+| Day 1 | `day1/` | Hallucination log and AI tool comparison |
+| Day 2 | `1-prompt-templates/` | Five useful prompts, before-and-after comparisons and score sheet |
+| Day 3–4 | `2-ai-coding/` | AI-generated code, bug identification, fixes and explanations |
+| Day 4 | `3-productivity/` | AI-generated summary, professional email and presentation outline |
+| Day 5 | `4-ai-mini-project/` | Support Ticket Triage application |
+| Day 5 | `5-reflection.md` | What AI did well, where it failed and what I learned |
+
+## 🤖 Mini Project: AI-12 – Support Ticket Triage
+
+**Project Description**
+
+Support Ticket Triage is an AI-powered application built using Python, Streamlit, Pandas and the Groq API.
+
+The application analyses customer support tickets and helps identify their category, priority and suitable support team.
+
+It also generates explanations and suggested replies to help support teams manage customer issues more easily.
+
+### Main Features
+
+- Upload customer support tickets using CSV files.
+- Automatically identify ticket categories.
+- Classify tickets into P1, P2, P3 and P4 priorities.
+- Assign tickets to suitable support queues.
+- Generate AI-based reasoning for each ticket.
+- Generate suggested customer replies.
+- Identify tickets that need human review.
+- Filter tickets based on priority.
+- Download processed ticket data as a CSV file.
+
+### Technologies Used
+
+- Python
+- Streamlit
+- Pandas
+- Groq API
+- CSV
+- Python-dotenv
+
+### What I Learned from This Project
+
+- How to connect a Python application with an AI API.
+- How to process CSV files using Pandas.
+- How to build a web application using Streamlit.
+- How to generate structured JSON responses from an LLM.
+- How to validate AI-generated responses.
+- How to handle API errors and rate limits.
+- How to debug application issues.
+- Why human review is important in AI-based systems.
+
+## My Learning Experience
+
+During this module, I explored different AI tools and learned how they can help with coding, productivity and application development.
+
+Building the Support Ticket Triage project gave me practical experience with Python, API integration, data processing and debugging.
+
+I also understood that AI-generated results are not always correct and need proper validation and human review.
+
+## Conclusion
+
+This portfolio represents my learning journey through the T.I.M.E. Generative AI Module.
+
+I look forward to improving my programming skills, exploring new AI technologies and building more real-world projects.
 # Project Description
 
 Support Ticket Triage System is an AI-powered web application developed using Python, Streamlit, Pandas and the Groq API.
